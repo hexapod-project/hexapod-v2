@@ -77,6 +77,10 @@ void Hexapod::rest()
 
 void Hexapod::stand()
 {
+    //TODO: Add a check to see if the hexapod is already standing and return if it is
+    //Prevent walk if hexapod is standing
+    //use tasks to move the legs to the standing position slowly to prevent current spikes
+
     resetMatrix();
 
     Vec3 bodyPosition = Vec3(0, 0, STAND_HEIGHT);

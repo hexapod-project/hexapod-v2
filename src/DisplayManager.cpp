@@ -3,6 +3,7 @@
 #include <Adafruit_GFX.h>
 #include <Wire.h>
 #include "Bitmaps.h"
+#include "Constants.h"
 
 DisplayManager *DisplayManager::instance = NULL;
 
@@ -22,7 +23,8 @@ Adafruit_SH1106G *DisplayManager::getDisplay()
 }
 
 void DisplayManager::init()
-{
+{    
+    Wire1.setPins(OLED_SDA_PIN, OLED_SCL_PIN);
     this->display->begin(OLED_I2C_ADDRESS);
     this->display->clearDisplay();
     this->faceAnimator = new FaceAnimator(this->display);

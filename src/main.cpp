@@ -185,6 +185,10 @@ void setup()
 {
   Serial.begin(115200);
 
+  pinMode(LED_BUILTIN, OUTPUT);
+  pinMode(RELAY_PIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
   hexapodBLE.initBLE(new HexapodBLEServerCallbacks(),
                      new MoveCharacteristicCallbacks(),
                      new RotateCharacteristicCallbacks(),
@@ -198,6 +202,8 @@ void setup()
   displayManager.init();
   displayManager.startLoading();
 
+  digitalWrite(RELAY_PIN, HIGH);
+  delay(1000);
   hexapod.init();
 
   displayManager.stopLoading();
@@ -205,6 +211,8 @@ void setup()
 
   stateMachine.init();
   stateMachine.idle();
+  
+  digitalWrite(LED_BUILTIN, HIGH);
 }
 
 void loop()

@@ -11,8 +11,9 @@
 class DisplayManager
 {
 private:
-    static DisplayManager *instance;
-    Adafruit_SH1106G *display = new Adafruit_SH1106G(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+    static DisplayManager *instance;    
+    
+    Adafruit_SH1106G *display = new Adafruit_SH1106G(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire1, OLED_RESET);
     TaskHandle_t loadingTaskHandle, animTaskHandle;
     
     int currCursorValue = 0;
