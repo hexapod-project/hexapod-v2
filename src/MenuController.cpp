@@ -332,7 +332,7 @@ void MenuController::onKnobPress()
     // Disable sleep if it was enabled
     if (stateMachine->getState() == State::STATE_SLEEP)
     {
-        stateMachine->idle();
+        stateMachine->idle(true);
         return;
     }
 

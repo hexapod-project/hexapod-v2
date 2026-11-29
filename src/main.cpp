@@ -45,8 +45,6 @@ class MoveCharacteristicCallbacks : public BLECharacteristicCallbacks
     std::string moveData = characteristic->getValue();
     int walkDirection = std::stoi(moveData);
 
-    Serial.println(walkDirection);
-
     if (walkDirection >= 0)
     {
       hexapod.startWalk(walkDirection);
@@ -176,7 +174,7 @@ class HexapodRestCharacteristicCallbacks : public BLECharacteristicCallbacks
     }
     else
     {
-      stateMachine.idle();
+      stateMachine.idle(true);
     }
   }
 };

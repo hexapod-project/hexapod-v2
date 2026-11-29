@@ -18,7 +18,7 @@ public:
     static StateMachine* getInstance();
     State getState();
     void init();
-    void idle();
+    void idle(bool shouldStand = false);
     void sleep();
     void moving(int moveDir);
     void loop();

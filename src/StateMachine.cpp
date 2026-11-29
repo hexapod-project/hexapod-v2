@@ -24,13 +24,16 @@ State StateMachine::getState()
     return this->state;
 }
 
-void StateMachine::idle()
+void StateMachine::idle(bool shouldStand)
 {
     this->faceAnimator->setExpression(FACE_NEUTRAL);
     this->faceAnimator->setState(FACE_IDLE);
     this->faceAnimator->setEyePosition(Vec2(0, 0));
 
-    Hexapod::getInstance()->stand();
+    if (shouldStand)
+    {
+        Hexapod::getInstance()->stand();
+    }
 
     startIdleMS = millis();
 

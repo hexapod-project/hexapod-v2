@@ -27,6 +27,7 @@ void DisplayManager::init()
     Wire1.setPins(OLED_SDA_PIN, OLED_SCL_PIN);
     this->display->begin(OLED_I2C_ADDRESS);
     this->display->clearDisplay();
+    this->display->display();
     this->faceAnimator = new FaceAnimator(this->display);
 }
 
